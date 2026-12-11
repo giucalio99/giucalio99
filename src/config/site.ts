@@ -11,23 +11,23 @@ export type ThemeId = "midnight" | "paper" | "terminal" | "polimi";
 
 export const site = {
   // --- Identità -------------------------------------------------
-  name: "Giuseppe Calio", // TODO: verifica nome/cognome (accenti!)
+  name: "Giuseppe Caliò", // TODO: verifica nome/cognome (accenti!)
   initials: "GC",
-  role: "TODO: Ruolo (es. MSc Student / PhD Candidate)",
-  shortAffiliation: "TODO: Istituzione", // mostrato sotto il nome nell'header
-  affiliation: "TODO: Dipartimento, Università",
-  address: "TODO: Indirizzo, Città",
+  role: "POSTDOCTORAL RESERACHER", // mostrato sotto il nome nell'header
+  shortAffiliation: "PostDoc, MOX - Polimi", // mostrato sotto il nome nell'header
+  affiliation: "MOX, Department of Mathematics, Politecnico di Milano",
+  address: "Via Edoardo Bonardi 9, 20133 Milano, Italy",
   description: "TODO: una frase che descrive te e il tuo lavoro (usata per i motori di ricerca).",
 
   // --- Contatti -------------------------------------------------
-  email: "todo@example.com", // TODO
-  cvFile: "cv.pdf", // file dentro /public
+  email: "giuseppe.calio@polimi.it", // TODO
+  cvFile: "CV.pdf", // file dentro /public
 
   // Link esterni (footer + pagina Contact). Togli quelli che non usi.
   links: [
     { label: "GitHub", href: "https://github.com/giucalio99" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/TODO" },
-    { label: "Google Scholar", href: "https://scholar.google.com/TODO" },
+    { label: "LinkedIn", href: "https://it.linkedin.com/in/giuseppecalio" },
+    { label: "Google Scholar", href: "https://scholar.google.com/citations?user=QqALy_sAAAAJ&hl=it" },
   ],
 
   // --- Home: hero -----------------------------------------------
@@ -39,10 +39,10 @@ export const site = {
   ],
   // Striscia di "meta-info" in fondo all'hero
   heroMeta: [
-    { k: "Currently", v: "TODO" },
-    { k: "Field", v: "TODO" },
-    { k: "Focus", v: "TODO" },
-    { k: "Based in", v: "TODO" },
+    { k: "Currently", v: "PostDoc, MOX - Polimi" },
+    { k: "Field", v: "Applied Mathematics" },
+    { k: "Focus", v: "Low Temperature Plasma" },
+    { k: "Based in", v: "Milano, Italy" },
   ],
 
   // --- Home: call to action finale ------------------------------
