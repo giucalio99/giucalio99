@@ -1,0 +1,36 @@
+---
+/** Lista di news espandibili. Contenuti in src/data/news.ts. */
+import type { NewsItem } from "../data/news";
+import { url } from "../lib/url";
+interface Props { items: NewsItem[] }
+const { items } = Astro.props;
+---
+<ul class="flex flex-col gap-3">
+  {items.map((item) => (
+    <li>
+      <details class="card-hover rounded-2xl border border-border bg-card/40 overflow-hidden">
+        <summary class="grid grid-cols-[4rem_1fr_auto] sm:grid-cols-[4rem_7rem_1fr_auto] items-center gap-4 p-5">
+          <span class="font-mono text-sm text-muted-foreground">{item.year}</span>
+          <span class="hidden sm:inline-block w-fit rounded-full border border-primary/40 px-3 py-1 text-xs uppercase tracking-wider text-primary">{item.category}</span>
+          <span class="text-sm leading-relaxed">{item.title}</span>
+          <span class="plus text-lg leading-none text-muted-foreground transition-transform duration-300" aria-hidden="true">+</span>
+        </summary>
+        <div class:list={["border-t border-border p-5 md:p-6", item.image && "grid gap-6 md:grid-cols-[2fr_3fr]"]}>
+          {item.image && <img src={url(item.image)} alt="" loading="lazy" class="w-full rounded-xl object-cover" />}
+          <div>
+            <h3 class="font-serif text-2xl leading-snug">{item.title}</h3>
+            <p class="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              {item.date}{item.venue && <span class="font-sans normal-case tracking-normal"> · {item.venue}</span>}
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+            {item.link && (
+              <a href={item.link.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 transition">
+                {item.link.label} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </details>
+    </li>
+  ))}
+</ul>

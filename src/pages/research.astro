@@ -1,0 +1,56 @@
+---
+/** RESEARCH: una sezione per area (src/data/research.ts) + progetti. */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import { researchAreas, projects } from "../data/research";
+import { url } from "../lib/url";
+---
+<SiteLayout title="Research">
+  <PageHeader eyebrow="Research" title="Research"
+    lead="TODO: una frase che riassume il filo comune della tua ricerca." />
+
+  <!-- indice delle aree -->
+  <div class="flex flex-wrap gap-2 mb-20">
+    {researchAreas.map((a, i) => (
+      <a href={`#${a.id}`} class="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:border-primary/50 transition">
+        <span class="font-mono text-xs mr-2">0{i + 1}</span>{a.title}
+      </a>
+    ))}
+  </div>
+
+  <div class="flex flex-col gap-24">
+    {researchAreas.map((a, i) => (
+      <section id={a.id} class="scroll-mt-24 grid md:grid-cols-2 gap-10 items-center">
+        <div class:list={[i % 2 === 1 && "md:order-2"]}>
+          {a.image ? (
+            <img src={url(a.image)} alt="" loading="lazy" class="w-full rounded-3xl border border-border object-cover aspect-[4/3]" />
+          ) : (
+            <div class="w-full aspect-[4/3] rounded-3xl border border-border gradient-radial opacity-60 flex items-center justify-center">
+              <span class="font-mono text-xs uppercase tracking-widest text-foreground/70">TODO: immagine</span>
+            </div>
+          )}
+        </div>
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">0{i + 1} · {a.tag}</p>
+          <h2 class="mt-4 font-serif text-3xl md:text-4xl leading-tight">{a.title}</h2>
+          {a.body.map((p) => <p class="mt-4 text-muted-foreground leading-relaxed">{p}</p>)}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  {projects.length > 0 && (
+    <section class="mt-32">
+      <SectionTitle kicker="Projects" title="Projects & collaborations" />
+      <div class="mt-10 grid md:grid-cols-2 gap-5">
+        {projects.map((p) => (
+          <a href={p.href} target="_blank" rel="noreferrer" class="card-hover rounded-2xl border border-border bg-card p-6 block">
+            <h3 class="font-serif text-2xl">{p.name}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{p.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</SiteLayout>

@@ -1,0 +1,88 @@
+---
+/** HOME: hero, aree di ricerca, news recenti, call to action. */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import InterestCards from "../components/InterestCards.astro";
+import NewsFeed from "../components/NewsFeed.astro";
+import { site } from "../config/site";
+import { newsItems } from "../data/news";
+import { url } from "../lib/url";
+---
+<SiteLayout>
+  <!-- HERO -->
+  <section class="hero-surface relative overflow-hidden rounded-3xl border border-border">
+    <div class="absolute inset-0 gradient-radial opacity-20" aria-hidden="true"></div>
+    <div class="relative grid md:grid-cols-[auto_1fr] gap-10 items-center p-10 md:p-16">
+      <img src={url(site.photo)} alt={site.name} class="size-48 md:size-64 rounded-full object-cover shadow-2xl mx-auto md:mx-0 ring-1 ring-hero-fg/20" />
+      <div>
+        <h1 class="font-serif text-6xl md:text-8xl leading-[0.95] tracking-tight">{site.name}</h1>
+        <p class="mt-4 font-mono text-sm md:text-base uppercase tracking-[0.25em] opacity-70">{site.role}</p>
+        <p class="mt-6 text-lg opacity-70 max-w-xl leading-relaxed">{site.affiliation}</p>
+        <div class="mt-6 flex flex-col items-start gap-3 font-mono text-xs uppercase tracking-[0.2em] opacity-60">
+          {site.heroInterests.map((t) => (
+            <span class="inline-flex items-center gap-2">
+              <span class="size-1.5 shrink-0 rounded-full bg-accent animate-pulse"></span>{t}
+            </span>
+          ))}
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={url("/research/")} class="inline-flex items-center gap-2 rounded-full bg-hero-fg text-hero-ink px-6 py-3 text-sm font-medium hover:opacity-90 transition">
+            Explore research <span aria-hidden="true">→</span>
+          </a>
+          <a href={url("/publications/")} class="inline-flex items-center gap-2 rounded-full border border-hero-fg/30 px-6 py-3 text-sm font-medium hover:bg-hero-fg/10 transition">
+            See publications
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="relative border-t border-hero-fg/15 px-10 md:px-16 py-4 flex flex-wrap gap-x-10 gap-y-2">
+      {site.heroMeta.map((m) => (
+        <p class="text-xs font-mono uppercase tracking-wider opacity-60">
+          {m.k} <span class="opacity-100 normal-case tracking-normal font-sans font-medium">{m.v}</span>
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <!-- AREE -->
+  <section class="mt-32">
+    <div class="flex items-end justify-between mb-10">
+      <SectionTitle kicker="Areas" title="What I work on" />
+      <a href={url("/research/")} class="hidden sm:inline-flex link-underline text-sm text-muted-foreground">See all research →</a>
+    </div>
+    <InterestCards />
+  </section>
+
+  <!-- NEWS -->
+  <section class="mt-32">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <SectionTitle kicker="Updates" title="Recent activity" />
+        <p class="mt-4 text-muted-foreground">Papers, talks, visits and other news.</p>
+      </div>
+      <div class="lg:col-span-8">
+        <NewsFeed items={newsItems.slice(0, 4)} />
+        <a href={url("/news/")} class="mt-6 inline-flex link-underline text-sm text-muted-foreground">View news archive →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mt-32">
+    <div class="relative overflow-hidden rounded-3xl border border-border p-10 md:p-16">
+      <div class="absolute inset-0 gradient-radial opacity-25" aria-hidden="true"></div>
+      <div class="relative grid md:grid-cols-[1fr_auto] gap-8 items-end">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">— Let's talk</p>
+          <h2 class="font-serif text-4xl md:text-6xl leading-tight">
+            {site.cta.title} <span class="italic gradient-text">{site.cta.highlight}</span>
+          </h2>
+          <p class="mt-4 text-muted-foreground max-w-xl">{site.cta.text}</p>
+        </div>
+        <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-6 py-4 text-sm font-medium hover:opacity-90 transition w-fit">
+          {site.email} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

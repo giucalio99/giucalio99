@@ -1,0 +1,31 @@
+---
+/**
+ * Selettore di tema (nel footer). La scelta è salvata nel browser del visitatore.
+ * Per nasconderlo: site.showThemePicker = false in src/config/site.ts.
+ */
+import { themes } from "../config/site";
+---
+<div class="mt-6">
+  <p class="text-xs uppercase tracking-widest text-muted-foreground mb-2">Theme</p>
+  <div class="flex flex-wrap gap-1.5" id="theme-picker">
+    {themes.map((t) => (
+      <button type="button" data-set-theme={t.id}
+        class="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:text-foreground transition aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:border-primary">
+        {t.label}
+      </button>
+    ))}
+  </div>
+</div>
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-set-theme]");
+  const sync = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === root.dataset.theme)));
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      root.dataset.theme = b.dataset.setTheme!;
+      localStorage.setItem("theme", b.dataset.setTheme!);
+      sync();
+    }),
+  );
+  sync();
+</script>

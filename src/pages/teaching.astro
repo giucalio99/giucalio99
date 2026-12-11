@@ -1,0 +1,41 @@
+---
+/** TEACHING: corsi e tesi (src/data/teaching.ts). */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import { courses, theses } from "../data/teaching";
+---
+<SiteLayout title="Teaching">
+  <PageHeader eyebrow="Teaching" title="Teaching"
+    lead="TODO: una frase sulla tua attività didattica." />
+
+  <ul class="flex flex-col gap-4">
+    {courses.map((c) => (
+      <li class="card-hover rounded-2xl border border-border bg-card/40 p-6 grid md:grid-cols-[10rem_1fr] gap-4">
+        <span class="font-mono text-sm text-muted-foreground">{c.period}</span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-primary">{c.role} · {c.institution}</p>
+          <h3 class="mt-2 font-serif text-2xl leading-snug">
+            {c.href ? <a class="link-underline" href={c.href} target="_blank" rel="noreferrer">{c.title}</a> : c.title}
+          </h3>
+          {c.description && <p class="mt-2 text-sm text-muted-foreground leading-relaxed">{c.description}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  {theses.length > 0 && (
+    <section class="mt-24">
+      <SectionTitle kicker="Supervision" title="Theses" />
+      <ul class="mt-8 flex flex-col gap-3">
+        {theses.map((t) => (
+          <li class="rounded-2xl border border-border p-5 text-sm">
+            <span class="font-medium">{t.title}</span>
+            {t.student && <span class="text-muted-foreground"> — {t.student}</span>}
+            {t.year && <span class="text-muted-foreground"> ({t.year})</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</SiteLayout>

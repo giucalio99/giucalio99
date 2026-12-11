@@ -1,0 +1,113 @@
+---
+/**
+ * LAYOUT COMUNE a tutte le pagine: <head>, header con menu, footer.
+ * Le voci del menu stanno in src/config/site.ts (nav).
+ */
+import "@fontsource/instrument-serif";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/ibm-plex-sans";
+import "../styles/global.css";
+import { site, nav } from "../config/site";
+import { url } from "../lib/url";
+import ThemePicker from "../components/ThemePicker.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+
+// pagina attiva: confronta il percorso senza il base
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const current = Astro.url.pathname.replace(base, "").replace(/\/?$/, "/") || "/";
+const isActive = (href: string) => (href === "/" ? current === "/" : current.startsWith(href));
+
+const linkBase = "px-3 py-1.5 rounded-full text-sm transition-all whitespace-nowrap";
+const linkIdle = "text-muted-foreground hover:text-foreground hover:bg-foreground/5";
+const linkOn = "text-foreground bg-foreground/10";
+---
+<!doctype html>
+<html lang="en" data-theme={site.defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <!-- applica subito il tema salvato (evita il "lampo" del tema sbagliato) -->
+    <script is:inline define:vars={{ allowPick: site.showThemePicker }}>
+      const saved = allowPick && localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    </script>
+  </head>
+  <body class="min-h-screen relative overflow-x-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[60rem] bg-pattern opacity-70" aria-hidden="true"></div>
+
+    <header class="relative z-30 border-b border-border">
+      <div class="mx-auto max-w-7xl px-6 lg:px-10 py-5 flex items-center justify-between gap-6">
+        <a href={url("/")} class="flex items-center gap-3">
+          <span class="size-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-primary-foreground font-mono text-xs font-semibold">
+            {site.initials}
+          </span>
+          <span class="hidden sm:block">
+            <span class="block text-sm font-medium leading-none">{site.name}</span>
+            <span class="block text-xs text-muted-foreground mt-0.5">{site.shortAffiliation}</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+          {nav.map((n) => (
+            <a href={url(n.href)} class:list={[linkBase, isActive(n.href) ? linkOn : linkIdle]} aria-current={isActive(n.href) ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))}
+          <a href={url(site.cvFile)} target="_blank" rel="noreferrer" class:list={[linkBase, linkIdle]}>CV</a>
+        </nav>
+
+        <a href={`mailto:${site.email}`} class="hidden sm:inline-flex items-center gap-2 rounded-full bg-foreground text-background text-sm font-medium px-4 py-2 hover:opacity-90 transition">
+          Get in touch <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- menu mobile: scorrevole in orizzontale -->
+      <nav class="md:hidden border-t border-border overflow-x-auto" aria-label="Main mobile">
+        <div class="flex gap-1 px-4 py-2">
+          {nav.map((n) => (
+            <a href={url(n.href)} class:list={[linkBase, isActive(n.href) ? linkOn : linkIdle]}>{n.label}</a>
+          ))}
+          <a href={url(site.cvFile)} target="_blank" rel="noreferrer" class:list={[linkBase, linkIdle]}>CV</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-6xl px-6 lg:px-10 py-16 md:py-24 animate-float-up">
+      <slot />
+    </main>
+
+    <footer class="relative z-10 border-t border-border mt-32">
+      <div class="mx-auto max-w-7xl px-6 lg:px-10 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+        <div>
+          <p class="font-serif text-2xl">{site.name}</p>
+          <p class="text-muted-foreground mt-2">© {new Date().getFullYear()} — All rights reserved.</p>
+          {site.showThemePicker && <ThemePicker />}
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-muted-foreground mb-3">Affiliation</p>
+          <p>{site.affiliation}</p>
+          <p class="text-muted-foreground">{site.address}</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-muted-foreground mb-3">Elsewhere</p>
+          <div class="flex flex-col gap-1">
+            {site.links.map((l) => <a class="link-underline w-fit" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
+            <a class="link-underline w-fit" href={`mailto:${site.email}`}>Email</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

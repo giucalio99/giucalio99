@@ -1,0 +1,46 @@
+---
+/** PUBLICATIONS: generate automaticamente da src/data/publications.bib, raggruppate per anno. */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { parseBibtex } from "../lib/bibtex";
+import { site } from "../config/site";
+import bib from "../data/publications.bib?raw";
+
+const pubs = parseBibtex(bib);
+const years = [...new Set(pubs.map((p) => p.year))];
+// il tuo cognome viene evidenziato nella lista autori
+const surname = site.name.split(" ").at(-1)!;
+---
+<SiteLayout title="Publications">
+  <PageHeader eyebrow="Publications" title="Publications"
+    lead={`${pubs.length} works — journal articles, conference papers and preprints.`} />
+
+  <div class="flex flex-col gap-20">
+    {years.map((year) => (
+      <section class="grid md:grid-cols-[10rem_1fr] gap-8">
+        <h2 class="font-serif text-6xl gradient-text md:sticky md:top-8 h-fit">{year}</h2>
+        <ol class="flex flex-col gap-4">
+          {pubs.filter((p) => p.year === year).map((p) => (
+            <li class="card-hover rounded-2xl border border-border bg-card/40 p-6">
+              <span class="rounded-full border border-primary/40 px-3 py-1 text-xs uppercase tracking-wider text-primary">{p.label}</span>
+              <h3 class="font-serif text-2xl leading-snug mt-3">{p.title}</h3>
+              <p class="mt-2 text-sm text-muted-foreground">
+                {p.authors.map((a, i) => (
+                  <>
+                    <span class:list={[a.includes(surname) && "text-foreground font-medium underline decoration-primary/60 underline-offset-4"]}>{a}</span>{i < p.authors.length - 1 && ", "}
+                  </>
+                ))}
+              </p>
+              {p.venue && <p class="mt-1 text-sm italic text-muted-foreground">{p.venue}</p>}
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noreferrer" class="mt-4 inline-flex link-underline text-sm text-primary">
+                  {p.doi ? `DOI ${p.doi}` : "Link"} →
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</SiteLayout>

@@ -1,0 +1,11 @@
+---
+/** NEWS: archivio completo (src/data/news.ts). */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import NewsFeed from "../components/NewsFeed.astro";
+import { newsItems } from "../data/news";
+---
+<SiteLayout title="News">
+  <PageHeader eyebrow="Updates" title="News" lead="Papers, talks, visits and other updates." />
+  <NewsFeed items={newsItems} />
+</SiteLayout>

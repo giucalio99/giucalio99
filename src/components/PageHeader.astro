@@ -1,0 +1,14 @@
+---
+/** Intestazione standard delle pagine interne: etichetta piccola + titolo grande + sottotitolo. */
+interface Props { eyebrow?: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+<div class="mb-16 max-w-4xl">
+  {eyebrow && (
+    <div class="inline-flex items-center gap-2 mb-6 text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+      <span class="size-1.5 rounded-full bg-primary"></span>{eyebrow}
+    </div>
+  )}
+  <h1 class="font-serif text-5xl md:text-7xl leading-[1.05]">{title}</h1>
+  {lead && <p class="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">{lead}</p>}
+</div>

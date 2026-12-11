@@ -1,0 +1,31 @@
+---
+/** CONTACT: email, indirizzo, link esterni (tutto da src/config/site.ts). */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { site } from "../config/site";
+import { url } from "../lib/url";
+---
+<SiteLayout title="Contact">
+  <PageHeader eyebrow="Contact" title="Get in touch"
+    lead="TODO: per cosa possono contattarti (collaborazioni, tesi, domande...)." />
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <a href={`mailto:${site.email}`} class="card-hover rounded-3xl border border-border bg-card p-8 block">
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">Email</p>
+      <p class="mt-4 font-serif text-3xl break-all">{site.email}</p>
+    </a>
+    <div class="rounded-3xl border border-border bg-card p-8">
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">Office</p>
+      <p class="mt-4 font-serif text-3xl">{site.affiliation}</p>
+      <p class="mt-2 text-muted-foreground">{site.address}</p>
+    </div>
+    {site.links.map((l) => (
+      <a href={l.href} target="_blank" rel="noreferrer" class="card-hover rounded-3xl border border-border bg-card/40 p-8 flex items-center justify-between">
+        <span class="font-serif text-2xl">{l.label}</span><span aria-hidden="true">↗</span>
+      </a>
+    ))}
+    <a href={url(site.cvFile)} target="_blank" rel="noreferrer" class="card-hover rounded-3xl border border-border bg-card/40 p-8 flex items-center justify-between">
+      <span class="font-serif text-2xl">Curriculum Vitae (PDF)</span><span aria-hidden="true">↓</span>
+    </a>
+  </div>
+</SiteLayout>

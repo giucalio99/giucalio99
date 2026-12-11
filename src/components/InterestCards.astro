@@ -1,0 +1,16 @@
+---
+/** Card delle aree di ricerca (Home). Contenuti in src/data/research.ts. */
+import { researchAreas } from "../data/research";
+import { url } from "../lib/url";
+---
+<div class="grid md:grid-cols-3 gap-5">
+  {researchAreas.map((a, i) => (
+    <a href={url(`/research/#${a.id}`)} class="card-hover group rounded-3xl border border-border bg-card p-7 flex flex-col">
+      <span class="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+      <span class="mt-6 w-fit rounded-full border border-primary/40 px-3 py-1 text-xs uppercase tracking-wider text-primary">{a.tag}</span>
+      <h3 class="mt-4 font-serif text-2xl leading-snug">{a.title}</h3>
+      <p class="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">{a.summary}</p>
+      <span class="mt-6 text-sm text-muted-foreground group-hover:text-foreground transition">Read more →</span>
+    </a>
+  ))}
+</div>
